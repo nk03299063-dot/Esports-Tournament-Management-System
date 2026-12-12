@@ -1,0 +1,40 @@
+ESPORTS ARENA - PLAYER, ORGANIZER AND ADMIN LOGIN
+=================================================
+
+WHAT CHANGED
+- Login page has a redesigned esports-style interface.
+- Login page now has three account types: Player, Organizer and Admin.
+- The selected account type is checked against the user's actual Role in SQL Server.
+- Choosing Admin does not turn a Player account into an Admin account.
+- Public registration creates Player accounts only. Admin and Organizer accounts
+  are provisioned by the project administrator for safety.
+
+SET UP ADMIN AND ORGANIZER ACCOUNTS
+1. Open the project folder in VS Code.
+2. Confirm SQL Server Express and the EsportsTournamentDB database are running.
+3. Open the project terminal and run:
+
+       python setup_staff_accounts.py
+
+4. For Admin, press Enter to keep admin@example.com or type another email.
+   Set a password of at least 8 characters and confirm it.
+5. Repeat for Organizer (default: organizer@example.com).
+6. The script creates missing Admin/Organizer roles and creates or resets each
+   selected account. Passwords are stored as secure hashes, not plain text.
+
+PLAYER ACCOUNT
+- Open the Register page and create a Player account.
+- Registration automatically assigns the Player role.
+
+RUN THE PROJECT
+       pip install -r requirements.txt
+       python app.py
+
+Then open http://127.0.0.1:5000/login
+Choose the same account type that belongs to your database account.
+
+IMPORTANT
+- The login screen role selector is only a role check; it does not grant roles.
+- Do not share staff passwords. Use your own passwords when running the setup script.
+- This project uses the existing Users and Roles tables. No table recreation is
+  required for this login update.

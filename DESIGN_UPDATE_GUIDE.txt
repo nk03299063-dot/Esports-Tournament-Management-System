@@ -1,0 +1,23 @@
+ESPORTS TOURNAMENT MANAGEMENT SYSTEM - PREMIUM UI UPDATE
+
+This update applies a consistent dark purple / black Esports Arena visual theme.
+
+Updated areas:
+- Public home page (templates/index.html)
+- Main dashboard (templates/dashboard.html)
+- Shared navigation shell for management pages (static/js/arena-shell.js)
+- Shared theme styles (static/css/arena-theme.css)
+- Login and registration accent colors
+- Existing management templates retain their forms, routes, and Jinja data bindings.
+
+Run from the folder containing app.py:
+  python -m pip install -r requirements.txt
+  python app.py
+
+Open: http://127.0.0.1:5000
+
+Important:
+- Keep your existing .env and SQL Server database settings.
+- This UI update does not recreate or delete database tables.
+- Live SQL Server testing must be performed on the computer hosting the database.
+- Make a backup of your current project folder before replacing it.

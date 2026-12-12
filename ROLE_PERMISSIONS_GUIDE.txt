@@ -1,0 +1,39 @@
+ESPORTS TOURNAMENT MANAGEMENT SYSTEM - ROLE PERMISSIONS UPDATE
+
+Roles:
+1) Player
+- Opens a dedicated Player Dashboard.
+- Can browse available tournaments.
+- Can view matches linked to their team through TeamMembers and MatchParticipants.
+- Cannot create/edit/delete tournaments, matches, players, teams, games, payments, sponsors, reports or notifications.
+- Player registration is currently team-based in this database (TournamentRegistrations requires TeamID). This update does not invent a player-only registration flow.
+
+2) Organizer
+- Opens a dedicated Organizer Dashboard.
+- Can manage tournament operations: tournaments, matches, players, teams, games, sponsors and notifications.
+- Cannot access Admin-only reports, payment administration, or system-wide user/role administration.
+- Note: current database schema does not identify which Organizer owns a Tournament. Therefore Organizer permissions currently apply to the shared tournament records, not a private per-organizer subset. Per-organizer isolation needs an OrganizerUserID field and migration.
+
+3) Admin
+- Keeps the existing full Admin Dashboard.
+- Has full access to management pages, reports, payments, and system controls.
+
+Security:
+- Role checks are enforced in Flask before_request on the server.
+- Hiding a navigation link is not the only protection; unauthorized direct URL requests receive HTTP 403.
+- Login still verifies the database RoleName and does not grant role based on the selected login dropdown.
+
+Install:
+1. Back up your current project folder and database.
+2. Extract this ZIP.
+3. Open PowerShell in the inner EsportsTournamentSystem folder (the folder containing app.py and requirements.txt).
+4. Run: python -m pip install -r requirements.txt
+5. Run: python app.py
+6. Open http://127.0.0.1:5000
+
+Testing:
+- Sign in separately as Player, Organizer and Admin.
+- Player should land on Player Dashboard; Organizer on Organizer Dashboard; Admin on Admin Dashboard.
+- As Player, try directly opening /reports or /players; it should show 403 Access Denied.
+- As Organizer, /reports and payment administration should be denied.
+- Local SQL Server testing is required to verify actual data queries and schema compatibility.

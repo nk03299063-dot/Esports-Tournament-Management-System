@@ -1,0 +1,14 @@
+[35m.env.example[m
+[35mLOGIN_SETUP_GUIDE.txt[m
+[35mREADME_AUTH_FIX.txt[m
+[35mconfig.py[m
+[35mdatabase/config.py[m
+[35mdatabase/create_tables.sql[m
+[35mdatabase/insert_data.sql[m
+[35mroutes/auth.py[m
+[35mroutes/players.py[m
+[35mroutes/reports.py[m
+[35mservices/player_service.py[m
+[35mtemplates/login.html[m
+[35mtemplates/players.html[m
+[35mtemplates/register.html[m

@@ -1,0 +1,5 @@
+Flask
+pyodbc
+Flask-Login
+Flask-WTF
+python-dotenv
